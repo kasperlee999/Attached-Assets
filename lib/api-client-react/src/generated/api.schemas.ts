@@ -8,3 +8,19 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ContactRequest {
+  name: string;
+  email: string;
+  business: string;
+  message: string;
+}
+
+export interface ContactResponse {
+  id: number;
+  message: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

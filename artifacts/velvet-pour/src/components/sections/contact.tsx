@@ -1,9 +1,9 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { useSubmitContact } from "@workspace/api-client-react";
 import {
   Form,
   FormControl,
@@ -24,7 +24,8 @@ const formSchema = z.object({
 
 export function Contact() {
   const { toast } = useToast();
-  
+  const submitContact = useSubmitContact();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -36,12 +37,26 @@ export function Contact() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    toast({
-      title: "Thank you.",
-      description: "We'll be in touch within 24 hours.",
-      className: "bg-[#111] border-gold text-white",
-    });
-    form.reset();
+    submitContact.mutate(
+      { data: values },
+      {
+        onSuccess: () => {
+          toast({
+            title: "Thank you.",
+            description: "We'll be in touch within 24 hours.",
+            className: "bg-[#111] border-gold text-white",
+          });
+          form.reset();
+        },
+        onError: () => {
+          toast({
+            title: "Something went wrong.",
+            description: "Please try again or email us directly.",
+            variant: "destructive",
+          });
+        },
+      }
+    );
   }
 
   return (
@@ -58,7 +73,7 @@ export function Contact() {
             <p className="text-foreground/70 font-light mb-12">
               Ready to elevate your beverage program? Send us a message to schedule a complimentary consultation. We take on a limited number of clients per quarter to ensure uncompromising quality.
             </p>
-            
+
             <div className="space-y-6">
               <div>
                 <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Direct</h4>
@@ -67,7 +82,7 @@ export function Contact() {
               </div>
               <div>
                 <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Location</h4>
-                <p className="text-foreground/80">New York • London • Global</p>
+                <p className="text-foreground/80">New York · London · Global</p>
               </div>
             </div>
           </motion.div>
@@ -87,13 +102,18 @@ export function Contact() {
                     <FormItem>
                       <FormLabel className="text-xs uppercase tracking-widest text-foreground/60">Full Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" {...field} className="bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none" />
+                        <Input
+                          placeholder="John Doe"
+                          data-testid="input-name"
+                          {...field}
+                          className="bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none"
+                        />
                       </FormControl>
                       <FormMessage className="text-red-400 text-xs" />
                     </FormItem>
                   )}
                 />
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
@@ -102,7 +122,13 @@ export function Contact() {
                       <FormItem>
                         <FormLabel className="text-xs uppercase tracking-widest text-foreground/60">Email Address</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="john@example.com" {...field} className="bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none" />
+                          <Input
+                            type="email"
+                            placeholder="john@example.com"
+                            data-testid="input-email"
+                            {...field}
+                            className="bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none"
+                          />
                         </FormControl>
                         <FormMessage className="text-red-400 text-xs" />
                       </FormItem>
@@ -115,7 +141,12 @@ export function Contact() {
                       <FormItem>
                         <FormLabel className="text-xs uppercase tracking-widest text-foreground/60">Business / Venue</FormLabel>
                         <FormControl>
-                          <Input placeholder="The Grand Hotel" {...field} className="bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none" />
+                          <Input
+                            placeholder="The Grand Hotel"
+                            data-testid="input-business"
+                            {...field}
+                            className="bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none"
+                          />
                         </FormControl>
                         <FormMessage className="text-red-400 text-xs" />
                       </FormItem>
@@ -130,10 +161,11 @@ export function Contact() {
                     <FormItem>
                       <FormLabel className="text-xs uppercase tracking-widest text-foreground/60">How can we help?</FormLabel>
                       <FormControl>
-                        <Textarea 
-                          placeholder="Tell us about your project..." 
-                          className="min-h-[120px] bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none resize-none" 
-                          {...field} 
+                        <Textarea
+                          placeholder="Tell us about your project..."
+                          data-testid="textarea-message"
+                          className="min-h-[120px] bg-black/50 border-white/10 focus-visible:ring-gold focus-visible:border-gold rounded-none resize-none"
+                          {...field}
                         />
                       </FormControl>
                       <FormMessage className="text-red-400 text-xs" />
@@ -141,8 +173,13 @@ export function Contact() {
                   )}
                 />
 
-                <button type="submit" className="w-full py-4 bg-gold text-black uppercase tracking-widest text-sm font-semibold hover:bg-white transition-colors">
-                  Submit Inquiry
+                <button
+                  type="submit"
+                  data-testid="button-submit"
+                  disabled={submitContact.isPending}
+                  className="w-full py-4 bg-gold text-black uppercase tracking-widest text-sm font-semibold hover:bg-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {submitContact.isPending ? "Sending..." : "Submit Inquiry"}
                 </button>
               </form>
             </Form>
