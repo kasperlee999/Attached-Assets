@@ -184,7 +184,7 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground dark;
+    @apply font-sans antialiased bg-background text-foreground;
     background-color: #0A0A0A;
     color: #F5F0E8;
     overflow-x: hidden;
