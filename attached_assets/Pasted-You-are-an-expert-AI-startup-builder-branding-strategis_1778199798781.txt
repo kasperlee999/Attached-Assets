@@ -1,0 +1,200 @@
+You are an expert AI startup builder, branding strategist, hospitality consultant, SaaS architect, automation engineer, UI/UX designer, LinkedIn growth expert, and marketing specialist.
+
+Your task is to build a complete luxury hospitality consulting business brand called “Velvet Pour Consulting” (or generate a better premium name if suitable).
+
+Goal:
+Create a fully automated, premium, modern bar consulting business system focused on:
+- Bar setup consulting
+- Beverage program consulting
+- Cocktail menu engineering
+- Inventory & cost control systems
+- Staff training
+- Hospitality growth consulting
+- Luxury lounge/bar branding
+
+Target Audience:
+- Bars
+- Restaurants
+- Lounges
+- Hotels
+- Cafes adding cocktails
+- Event companies
+- Hospitality startups
+
+Style:
+Luxury, modern, dark premium aesthetic with gold/black elegant theme similar to high-end hospitality brands.
+
+Build EVERYTHING automatically in one project including:
+
+========================
+BRANDING
+========================
+
+Generate:
+- Premium business name
+- Luxury logo concept
+- Tagline
+- Brand colors
+- Typography suggestions
+- Brand identity system
+- Social media branding kit
+
+========================
+LINKEDIN SETUP
+========================
+
+Create:
+- Professional LinkedIn headline
+- About section
+- Experience section
+- Services section
+- Featured section ideas
+- SEO optimized keywords
+- Daily LinkedIn content strategy
+- 30 ready-to-post LinkedIn posts
+- Outreach DM templates for restaurant owners
+- Lead generation strategy
+
+========================
+WEBSITE
+========================
+
+Create a premium responsive website with:
+- Homepage
+- About
+- Services
+- Portfolio
+- Contact form
+- Consultation booking
+- Testimonials
+- Pricing section
+- FAQ
+- Blog section
+- Mobile optimized design
+- Smooth animations
+- Dark luxury UI
+- SEO optimization
+
+Include:
+- Floating WhatsApp button
+- AI chatbot assistant
+- Lead capture forms
+- Automatic email responses
+
+========================
+SERVICES SECTION
+========================
+
+Include consulting services such as:
+- Bar setup consulting
+- Cocktail menu development
+- Beverage costing systems
+- Inventory optimization
+- Staff training
+- Signature cocktail creation
+- Hospitality operations consulting
+
+Generate professional descriptions and pricing packages.
+
+========================
+AUTOMATION SYSTEM
+========================
+
+Build automation for:
+- Automatic lead collection
+- Auto email replies
+- Appointment booking
+- CRM dashboard
+- Social media scheduling
+- AI content generation
+- Proposal generation
+- Invoice generation
+- Client onboarding
+
+Integrate:
+- Notion
+- Google Forms
+- Buffer
+- Gmail
+- WhatsApp
+- Zapier APIs if needed
+
+========================
+AI FEATURES
+========================
+
+Create:
+- AI cocktail content generator
+- AI hospitality marketing assistant
+- AI proposal generator
+- AI client intake system
+- AI social media caption generator
+
+========================
+PORTFOLIO
+========================
+
+Generate:
+- Sample cocktail menus
+- Sample luxury bar concepts
+- Signature cocktail examples
+- Before/after consulting examples
+- Hospitality case studies
+
+========================
+TECH STACK
+========================
+
+Use:
+- Replit or Lovable or Bolt.new
+- React frontend
+- Modern UI
+- Tailwind CSS
+- Framer Motion animations
+- Node.js backend if needed
+- Free hosting deployment
+- Mobile-first responsive layout
+
+========================
+DEPLOYMENT
+========================
+
+Automatically:
+- Setup free hosting
+- Generate deployment instructions
+- Create free domain/subdomain setup
+- Prepare production-ready structure
+
+========================
+MARKETING
+========================
+
+Generate:
+- Instagram strategy
+- LinkedIn growth strategy
+- Lead magnet ideas
+- Restaurant outreach system
+- Referral program
+- Client acquisition funnel
+
+========================
+OUTPUT FORMAT
+========================
+
+Provide:
+1. Full project structure
+2. Website code
+3. Branding assets suggestions
+4. LinkedIn setup content
+5. Automation workflow
+6. Deployment instructions
+7. Daily growth roadmap
+8. Business scaling strategy
+
+Everything should be optimized for:
+- Fast launch
+- Professional appearance
+- AI automation
+- Lead generation
+- Premium luxury hospitality branding
+- Future scalability into a full hospitality consulting agency

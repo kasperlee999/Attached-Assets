@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Y3vm1xa6HBmB7Q03T70Ic"
+uri = "file://artifacts/velvet-pour/public/images/bar-interior.png"
+type = "image"
+title = "Luxury Bar Interior"
+
+[[generated]]
+id = "VTA-DjE0tVDMhlTDtOARC"
+uri = "file://artifacts/velvet-pour/public/images/signature-cocktail.png"
+type = "image"
+title = "Signature Cocktail Close-up"
+
+[[generated]]
+id = "OwcXvI0udNtKJ0CodgUWn"
+uri = "file://artifacts/velvet-pour/public/images/action-shot.png"
+type = "image"
+title = "Behind the Bar Action"
+
+[[generated]]
+id = "xInGfcTOILmy81jWh467T"
+uri = "file://artifacts/velvet-pour/public/images/consultant.png"
+type = "image"
+title = "Team Consultant Portrait"
