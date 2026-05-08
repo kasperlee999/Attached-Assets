@@ -5,6 +5,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Admin from "@/pages/admin";
+import AdminDashboard from "@/pages/admin/dashboard";
+import AdminLeads from "@/pages/admin/leads";
+import AdminAppointments from "@/pages/admin/appointments";
+import AdminBlog from "@/pages/admin/blog";
+import AdminBlogEditor from "@/pages/admin/blog-editor";
+import AdminServices from "@/pages/admin/services";
+import AdminPortfolio from "@/pages/admin/portfolio";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +20,13 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/admin" component={Admin} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/leads" component={AdminLeads} />
+      <Route path="/admin/appointments" component={AdminAppointments} />
+      <Route path="/admin/blog" component={AdminBlog} />
+      <Route path="/admin/blog/editor" component={AdminBlogEditor} />
+      <Route path="/admin/services" component={AdminServices} />
+      <Route path="/admin/portfolio" component={AdminPortfolio} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -32,3 +46,4 @@ function App() {
 }
 
 export default App;
+

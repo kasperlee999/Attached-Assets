@@ -11,6 +11,8 @@ export interface Lead {
   name: string;
   email: string;
   business: string;
+  /** @nullable */
+  phone?: string | null;
   message: string;
   createdAt: string;
 }

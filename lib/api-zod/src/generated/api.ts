@@ -8,7 +8,6 @@
 import * as zod from "zod";
 
 /**
- * Returns server health status
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({
@@ -16,7 +15,6 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Stores a lead and sends an auto-reply email
  * @summary Submit contact inquiry
  */
 export const SubmitContactBody = zod.object({
@@ -27,7 +25,6 @@ export const SubmitContactBody = zod.object({
 });
 
 /**
- * Returns all contact leads ordered by newest first
  * @summary List all leads
  */
 export const GetLeadsResponseItem = zod.object({
@@ -35,13 +32,13 @@ export const GetLeadsResponseItem = zod.object({
   name: zod.string(),
   email: zod.string(),
   business: zod.string(),
+  phone: zod.string().nullish(),
   message: zod.string(),
   createdAt: zod.string(),
 });
 export const GetLeadsResponse = zod.array(GetLeadsResponseItem);
 
 /**
- * Permanently removes a lead by ID
  * @summary Delete a lead
  */
 export const DeleteLeadParams = zod.object({
@@ -49,5 +46,318 @@ export const DeleteLeadParams = zod.object({
 });
 
 export const DeleteLeadResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary Admin login
+ */
+export const AdminLoginBody = zod.object({
+  password: zod.string(),
+});
+
+export const AdminLoginResponse = zod.object({
+  token: zod.string(),
+  expiresAt: zod.string(),
+});
+
+/**
+ * @summary List all blog posts
+ */
+export const GetBlogPostsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string(),
+  content: zod.string(),
+  category: zod.string(),
+  imageUrl: zod.string().nullish(),
+  published: zod.boolean(),
+  displayOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const GetBlogPostsResponse = zod.array(GetBlogPostsResponseItem);
+
+/**
+ * @summary Create a blog post
+ */
+export const CreateBlogPostBody = zod.object({
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+  category: zod.string().optional(),
+  imageUrl: zod.string().nullish(),
+  published: zod.boolean().optional(),
+  displayOrder: zod.number().optional(),
+});
+
+/**
+ * @summary Get a single blog post
+ */
+export const GetBlogPostParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetBlogPostResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string(),
+  content: zod.string(),
+  category: zod.string(),
+  imageUrl: zod.string().nullish(),
+  published: zod.boolean(),
+  displayOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Update a blog post
+ */
+export const UpdateBlogPostParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateBlogPostBody = zod.object({
+  title: zod.string().optional(),
+  slug: zod.string().optional(),
+  excerpt: zod.string().optional(),
+  content: zod.string().optional(),
+  category: zod.string().optional(),
+  imageUrl: zod.string().nullish(),
+  published: zod.boolean().optional(),
+  displayOrder: zod.number().optional(),
+});
+
+export const UpdateBlogPostResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  slug: zod.string(),
+  excerpt: zod.string(),
+  content: zod.string(),
+  category: zod.string(),
+  imageUrl: zod.string().nullish(),
+  published: zod.boolean(),
+  displayOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete a blog post
+ */
+export const DeleteBlogPostParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteBlogPostResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List all services
+ */
+export const GetServiceItemsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  icon: zod.string(),
+  price: zod.string().nullish(),
+  displayOrder: zod.number(),
+  active: zod.boolean(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const GetServiceItemsResponse = zod.array(GetServiceItemsResponseItem);
+
+/**
+ * @summary Create a service
+ */
+export const CreateServiceItemBody = zod.object({
+  title: zod.string(),
+  description: zod.string().optional(),
+  icon: zod.string().optional(),
+  price: zod.string().nullish(),
+  displayOrder: zod.number().optional(),
+  active: zod.boolean().optional(),
+});
+
+/**
+ * @summary Update a service
+ */
+export const UpdateServiceItemParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateServiceItemBody = zod.object({
+  title: zod.string().optional(),
+  description: zod.string().optional(),
+  icon: zod.string().optional(),
+  price: zod.string().nullish(),
+  displayOrder: zod.number().optional(),
+  active: zod.boolean().optional(),
+});
+
+export const UpdateServiceItemResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  icon: zod.string(),
+  price: zod.string().nullish(),
+  displayOrder: zod.number(),
+  active: zod.boolean(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete a service
+ */
+export const DeleteServiceItemParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteServiceItemResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List all portfolio items
+ */
+export const GetPortfolioItemsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  imageUrl: zod.string(),
+  category: zod.string(),
+  displayOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const GetPortfolioItemsResponse = zod.array(
+  GetPortfolioItemsResponseItem,
+);
+
+/**
+ * @summary Create a portfolio item
+ */
+export const CreatePortfolioItemBody = zod.object({
+  title: zod.string(),
+  description: zod.string().optional(),
+  imageUrl: zod.string(),
+  category: zod.string().optional(),
+  displayOrder: zod.number().optional(),
+});
+
+/**
+ * @summary Update a portfolio item
+ */
+export const UpdatePortfolioItemParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdatePortfolioItemBody = zod.object({
+  title: zod.string().optional(),
+  description: zod.string().optional(),
+  imageUrl: zod.string().optional(),
+  category: zod.string().optional(),
+  displayOrder: zod.number().optional(),
+});
+
+export const UpdatePortfolioItemResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string(),
+  imageUrl: zod.string(),
+  category: zod.string(),
+  displayOrder: zod.number(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete a portfolio item
+ */
+export const DeletePortfolioItemParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeletePortfolioItemResponse = zod.object({
+  success: zod.boolean(),
+});
+
+/**
+ * @summary List all appointments
+ */
+export const GetAppointmentsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().nullish(),
+  business: zod.string(),
+  service: zod.string(),
+  preferredDate: zod.string().nullish(),
+  preferredTime: zod.string().nullish(),
+  status: zod.string(),
+  notes: zod.string().nullish(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const GetAppointmentsResponse = zod.array(GetAppointmentsResponseItem);
+
+/**
+ * @summary Book an appointment (public)
+ */
+export const CreateAppointmentBody = zod.object({
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().nullish(),
+  business: zod.string(),
+  service: zod.string().optional(),
+  preferredDate: zod.string().nullish(),
+  preferredTime: zod.string().nullish(),
+  notes: zod.string().nullish(),
+});
+
+/**
+ * @summary Update appointment status/notes
+ */
+export const UpdateAppointmentParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateAppointmentBody = zod.object({
+  status: zod.string().optional(),
+  notes: zod.string().nullish(),
+  preferredDate: zod.string().nullish(),
+  preferredTime: zod.string().nullish(),
+});
+
+export const UpdateAppointmentResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().nullish(),
+  business: zod.string(),
+  service: zod.string(),
+  preferredDate: zod.string().nullish(),
+  preferredTime: zod.string().nullish(),
+  status: zod.string(),
+  notes: zod.string().nullish(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete an appointment
+ */
+export const DeleteAppointmentParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteAppointmentResponse = zod.object({
   success: zod.boolean(),
 });

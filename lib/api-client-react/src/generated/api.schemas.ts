@@ -9,6 +9,14 @@ export interface HealthStatus {
   status: string;
 }
 
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface AdminSuccess {
+  success: boolean;
+}
+
 export interface ContactRequest {
   name: string;
   email: string;
@@ -26,6 +34,8 @@ export interface Lead {
   name: string;
   email: string;
   business: string;
+  /** @nullable */
+  phone?: string | null;
   message: string;
   createdAt: string;
 }
@@ -34,6 +44,154 @@ export interface DeleteLeadResult {
   success: boolean;
 }
 
-export interface ErrorResponse {
-  error: string;
+export interface AdminLoginInput {
+  password: string;
+}
+
+export interface AdminTokenResponse {
+  token: string;
+  expiresAt: string;
+}
+
+export interface BlogPost {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  /** @nullable */
+  imageUrl?: string | null;
+  published: boolean;
+  displayOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateBlogPostInput {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  content?: string;
+  category?: string;
+  /** @nullable */
+  imageUrl?: string | null;
+  published?: boolean;
+  displayOrder?: number;
+}
+
+export interface UpdateBlogPostInput {
+  title?: string;
+  slug?: string;
+  excerpt?: string;
+  content?: string;
+  category?: string;
+  /** @nullable */
+  imageUrl?: string | null;
+  published?: boolean;
+  displayOrder?: number;
+}
+
+export interface ServiceItem {
+  id: number;
+  title: string;
+  description: string;
+  icon: string;
+  /** @nullable */
+  price?: string | null;
+  displayOrder: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateServiceInput {
+  title: string;
+  description?: string;
+  icon?: string;
+  /** @nullable */
+  price?: string | null;
+  displayOrder?: number;
+  active?: boolean;
+}
+
+export interface UpdateServiceInput {
+  title?: string;
+  description?: string;
+  icon?: string;
+  /** @nullable */
+  price?: string | null;
+  displayOrder?: number;
+  active?: boolean;
+}
+
+export interface PortfolioItem {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  category: string;
+  displayOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreatePortfolioInput {
+  title: string;
+  description?: string;
+  imageUrl: string;
+  category?: string;
+  displayOrder?: number;
+}
+
+export interface UpdatePortfolioInput {
+  title?: string;
+  description?: string;
+  imageUrl?: string;
+  category?: string;
+  displayOrder?: number;
+}
+
+export interface AppointmentItem {
+  id: number;
+  name: string;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  business: string;
+  service: string;
+  /** @nullable */
+  preferredDate?: string | null;
+  /** @nullable */
+  preferredTime?: string | null;
+  status: string;
+  /** @nullable */
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateAppointmentInput {
+  name: string;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  business: string;
+  service?: string;
+  /** @nullable */
+  preferredDate?: string | null;
+  /** @nullable */
+  preferredTime?: string | null;
+  /** @nullable */
+  notes?: string | null;
+}
+
+export interface UpdateAppointmentInput {
+  status?: string;
+  /** @nullable */
+  notes?: string | null;
+  /** @nullable */
+  preferredDate?: string | null;
+  /** @nullable */
+  preferredTime?: string | null;
 }
