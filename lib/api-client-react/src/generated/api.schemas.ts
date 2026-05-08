@@ -21,6 +21,19 @@ export interface ContactResponse {
   message: string;
 }
 
+export interface Lead {
+  id: number;
+  name: string;
+  email: string;
+  business: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface DeleteLeadResult {
+  success: boolean;
+}
+
 export interface ErrorResponse {
   error: string;
 }

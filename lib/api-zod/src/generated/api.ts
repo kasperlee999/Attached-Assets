@@ -25,3 +25,29 @@ export const SubmitContactBody = zod.object({
   business: zod.string(),
   message: zod.string(),
 });
+
+/**
+ * Returns all contact leads ordered by newest first
+ * @summary List all leads
+ */
+export const GetLeadsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  business: zod.string(),
+  message: zod.string(),
+  createdAt: zod.string(),
+});
+export const GetLeadsResponse = zod.array(GetLeadsResponseItem);
+
+/**
+ * Permanently removes a lead by ID
+ * @summary Delete a lead
+ */
+export const DeleteLeadParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteLeadResponse = zod.object({
+  success: zod.boolean(),
+});

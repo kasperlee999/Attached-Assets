@@ -8,5 +8,7 @@
 
 export * from "./contactRequest";
 export * from "./contactResponse";
+export * from "./deleteLeadResult";
 export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./lead";
