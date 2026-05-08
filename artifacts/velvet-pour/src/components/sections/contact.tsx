@@ -77,7 +77,7 @@ export function Contact() {
             <div className="space-y-6">
               <div>
                 <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Direct</h4>
-                <p className="text-foreground/80">inquiries@velvetpour.com</p>
+                <p className="text-foreground/80">inquiries@oaksbureau.com</p>
                 <p className="text-foreground/80">+1 (212) 555-0199</p>
               </div>
               <div>

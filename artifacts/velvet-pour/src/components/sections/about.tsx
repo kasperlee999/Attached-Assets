@@ -35,7 +35,7 @@ export function About() {
             
             <div className="space-y-6 text-foreground/70 font-light leading-relaxed">
               <p>
-                Founded by industry veterans who have opened and operated some of the world's most acclaimed bars, Velvet Pour Consulting was born from a singular obsession: the pursuit of the perfect guest experience.
+                Founded by industry veterans who have opened and operated some of the world's most acclaimed bars, Oaks & Bureau was born from a singular obsession: the pursuit of the perfect guest experience.
               </p>
               <p>
                 We believe that true luxury in hospitality is invisible. It's the ergonomic bar layout that allows a bartender to serve 200 guests without breaking a sweat. It's the precision in costing that turns a beautiful menu into a highly profitable business engine. It's the training that empowers staff to anticipate needs before they are voiced.
@@ -47,7 +47,7 @@ export function About() {
             
             <div className="mt-12 flex items-center gap-6">
               <div className="w-16 h-[1px] bg-gold/50" />
-              <div className="font-serif text-xl">The Velvet Pour Team</div>
+              <div className="font-serif text-xl">The Oaks & Bureau Team</div>
             </div>
           </motion.div>
         </div>

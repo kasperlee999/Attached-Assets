@@ -20,9 +20,9 @@ export function Footer() {
     <footer className="bg-black py-16 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 text-center flex flex-col items-center">
         <div className="w-16 h-16 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-6">
-          <span className="font-serif text-gold font-bold text-2xl leading-none tracking-tighter">VP</span>
+          <span className="font-serif text-gold font-bold text-2xl leading-none tracking-tighter">OB</span>
         </div>
-        <h3 className="font-serif text-2xl mb-2">VELVET POUR</h3>
+        <h3 className="font-serif text-2xl mb-2">OAKS & BUREAU</h3>
         <p className="text-gold tracking-[0.2em] text-xs uppercase mb-12">Consulting</p>
         
         <div className="flex gap-8 mb-12 text-sm uppercase tracking-widest text-foreground/60">
@@ -32,7 +32,7 @@ export function Footer() {
         </div>
 
         <p className="text-foreground/40 text-sm">
-          &copy; {new Date().getFullYear()} Velvet Pour Consulting. All rights reserved.
+          &copy; {new Date().getFullYear()} Oaks & Bureau Consulting. All rights reserved.
         </p>
       </div>
     </footer>

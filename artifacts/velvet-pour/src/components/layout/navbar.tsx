@@ -33,9 +33,9 @@ export function Navbar() {
         <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo(0,0)}>
             <div className="w-10 h-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center">
-              <span className="font-serif text-gold font-bold text-lg leading-none tracking-tighter">VP</span>
+              <span className="font-serif text-gold font-bold text-lg leading-none tracking-tighter">OB</span>
             </div>
-            <span className="font-serif font-medium tracking-widest text-lg hidden sm:block">VELVET POUR<br/><span className="text-[10px] text-gold tracking-[0.3em] uppercase block -mt-1">Consulting</span></span>
+            <span className="font-serif font-medium tracking-widest text-lg hidden sm:block">OAKS & BUREAU<br/><span className="text-[10px] text-gold tracking-[0.3em] uppercase block -mt-1">Consulting</span></span>
           </div>
 
           <nav className="hidden md:flex items-center gap-8">

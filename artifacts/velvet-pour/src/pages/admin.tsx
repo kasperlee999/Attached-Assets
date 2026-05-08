@@ -18,7 +18,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 
-const ADMIN_PASSWORD = "velvetpour2024";
+const ADMIN_PASSWORD = "oaksbureau2024";
 
 function LoginGate({ onLogin }: { onLogin: () => void }) {
   const [pass, setPass] = useState("");
@@ -43,10 +43,10 @@ function LoginGate({ onLogin }: { onLogin: () => void }) {
       >
         <div className="flex items-center gap-3 mb-10">
           <div className="w-10 h-10 rounded-full border border-gold flex items-center justify-center">
-            <span className="text-gold font-serif text-sm font-bold">VP</span>
+            <span className="text-gold font-serif text-sm font-bold">OB</span>
           </div>
           <div>
-            <p className="text-gold uppercase tracking-widest text-xs">Velvet Pour</p>
+            <p className="text-gold uppercase tracking-widest text-xs">Oaks & Bureau</p>
             <p className="text-foreground/50 text-xs uppercase tracking-widest">Admin Portal</p>
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function Admin() {
                             </div>
                             <div className="mt-4 flex gap-3">
                               <a
-                                href={`mailto:${lead.email}?subject=Re: Your Velvet Pour Inquiry`}
+                                href={`mailto:${lead.email}?subject=Re: Your Oaks & Bureau Inquiry`}
                                 className="flex items-center gap-2 px-4 py-2 bg-gold text-black text-xs uppercase tracking-widest font-semibold hover:bg-white transition-colors"
                               >
                                 <Mail className="w-3.5 h-3.5" />

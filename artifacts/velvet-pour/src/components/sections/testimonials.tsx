@@ -60,7 +60,7 @@ export function Testimonials() {
           viewport={{ once: true }}
           className="text-2xl md:text-4xl font-serif leading-relaxed mb-12"
         >
-          Velvet Pour transformed our beverage program from an afterthought into the most profitable department in the hotel. Their attention to detail and staff training is unmatched in the industry.
+          Oaks & Bureau transformed our beverage program from an afterthought into the most profitable department in the hotel. Their attention to detail and staff training is unmatched in the industry.
         </motion.p>
         <div className="uppercase tracking-[0.2em] text-sm text-gold">
           — James Harrington
