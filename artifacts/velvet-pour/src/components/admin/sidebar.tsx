@@ -5,11 +5,12 @@ import {
   Users,
   CalendarDays,
   FileText,
-  Settings,
+  Layers,
   Image as ImageIcon,
   LogOut,
   Menu,
-  X
+  X,
+  SlidersHorizontal,
 } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,8 +20,9 @@ const links = [
   { href: "/admin/leads", label: "Leads", icon: Users },
   { href: "/admin/appointments", label: "Appointments", icon: CalendarDays },
   { href: "/admin/blog", label: "Blog", icon: FileText },
-  { href: "/admin/services", label: "Services", icon: Settings },
+  { href: "/admin/services", label: "Services", icon: Layers },
   { href: "/admin/portfolio", label: "Portfolio", icon: ImageIcon },
+  { href: "/admin/site-settings", label: "Site Content", icon: SlidersHorizontal },
 ];
 
 export function AdminSidebar() {
@@ -53,8 +55,8 @@ export function AdminSidebar() {
               href={link.href}
               onClick={closeSidebar}
               className={`flex items-center gap-3 px-6 py-3 text-sm transition-colors border-l-2 ${
-                isActive 
-                  ? "border-gold text-gold bg-gold/5" 
+                isActive
+                  ? "border-gold text-gold bg-gold/5"
                   : "border-transparent text-foreground/60 hover:text-foreground hover:bg-white/5"
               }`}
             >
@@ -82,24 +84,21 @@ export function AdminSidebar() {
 
   return (
     <>
-      {/* Mobile toggle */}
-      <button 
+      <button
         onClick={() => setIsOpen(true)}
         className="md:hidden fixed top-4 left-4 z-50 w-10 h-10 bg-[#111] border border-white/10 flex items-center justify-center text-gold rounded-sm"
       >
         <Menu className="w-5 h-5" />
       </button>
 
-      {/* Desktop sidebar */}
       <div className="hidden md:block fixed top-0 left-0 bottom-0 z-40">
         <SidebarContent />
       </div>
 
-      {/* Mobile sidebar overlay */}
       <AnimatePresence>
         {isOpen && (
           <>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -113,7 +112,7 @@ export function AdminSidebar() {
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="md:hidden fixed top-0 left-0 bottom-0 z-50 w-60 shadow-2xl"
             >
-              <button 
+              <button
                 onClick={closeSidebar}
                 className="absolute top-4 right-4 z-50 text-foreground/50 hover:text-white"
               >

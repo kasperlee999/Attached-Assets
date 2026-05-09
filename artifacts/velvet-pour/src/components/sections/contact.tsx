@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -25,6 +26,7 @@ const formSchema = z.object({
 export function Contact() {
   const { toast } = useToast();
   const submitContact = useSubmitContact();
+  const { get } = useSiteSettings();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -71,19 +73,27 @@ export function Contact() {
             <p className="text-gold uppercase tracking-[0.3em] text-sm mb-4">Connect</p>
             <h2 className="text-4xl md:text-5xl font-serif mb-6">Book a Discovery Call</h2>
             <p className="text-foreground/70 font-light mb-12">
-              Ready to elevate your beverage program? Send us a message to schedule a complimentary consultation. We take on a limited number of clients per quarter to ensure uncompromising quality.
+              {get("contact_tagline")}
             </p>
 
             <div className="space-y-6">
-              <div>
-                <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Direct</h4>
-                <p className="text-foreground/80">inquiries@oaksbureau.com</p>
-                <p className="text-foreground/80">+1 (212) 555-0199</p>
-              </div>
-              <div>
-                <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Location</h4>
-                <p className="text-foreground/80">New York · London · Global</p>
-              </div>
+              {(get("contact_email") || get("contact_phone")) && (
+                <div>
+                  <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Direct</h4>
+                  {get("contact_email") && (
+                    <p className="text-foreground/80">{get("contact_email")}</p>
+                  )}
+                  {get("contact_phone") && (
+                    <p className="text-foreground/80">{get("contact_phone")}</p>
+                  )}
+                </div>
+              )}
+              {get("contact_address") && (
+                <div>
+                  <h4 className="text-sm uppercase tracking-widest text-gold mb-2">Location</h4>
+                  <p className="text-foreground/80">{get("contact_address")}</p>
+                </div>
+              )}
             </div>
           </motion.div>
 

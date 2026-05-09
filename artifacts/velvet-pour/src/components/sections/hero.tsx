@@ -1,17 +1,22 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Award, Users, GlassWater, Clock } from "lucide-react";
+import { useSiteSettings } from "@/hooks/use-site-settings";
 
 export function Hero() {
+  const { get } = useSiteSettings();
+  const heroImage = get("hero_image") || "/images/bar-interior.png";
+  const imageSrc = heroImage.startsWith("/objects/")
+    ? `/api/storage/objects${heroImage}`
+    : heroImage;
+
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/60 z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-[#0A0A0A] z-10" />
-        <img 
-          src="/images/bar-interior.png" 
-          alt="Luxury Bar Interior" 
+        <img
+          src={imageSrc}
+          alt="Luxury Bar Interior"
           className="w-full h-full object-cover object-center"
         />
       </div>
@@ -24,26 +29,26 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-gold tracking-[0.3em] text-sm md:text-base uppercase mb-6"
           >
-            Elite Beverage Consulting
+            {get("hero_tagline")}
           </motion.p>
-          
+
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] mb-8"
           >
-            Where Every Drink<br />
-            <span className="text-gold italic">Tells a Story.</span>
+            {get("hero_heading")}<br />
+            <span className="text-gold italic">{get("hero_heading_italic")}</span>
           </motion.h1>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-lg md:text-xl text-foreground/80 mb-12 max-w-xl font-light leading-relaxed"
           >
-            We transform ordinary bars, hotels, and restaurants into unforgettable luxury experiences. World-class menu engineering, staff training, and operations for serious hospitality operators.
+            {get("hero_subheading")}
           </motion.p>
 
           <motion.div
@@ -56,14 +61,14 @@ export function Hero() {
               href="#contact"
               className="px-8 py-4 bg-gold text-black uppercase tracking-widest text-sm font-semibold hover:bg-white transition-colors flex items-center justify-center gap-2 group"
             >
-              Elevate Your Program
+              {get("hero_cta_primary")}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
               href="#portfolio"
               className="px-8 py-4 border border-white/20 text-white uppercase tracking-widest text-sm font-semibold hover:bg-white/5 hover:border-gold transition-colors flex items-center justify-center text-center"
             >
-              View Case Studies
+              {get("hero_cta_secondary")}
             </a>
           </motion.div>
         </div>
@@ -73,11 +78,13 @@ export function Hero() {
 }
 
 export function SocialProof() {
+  const { get } = useSiteSettings();
+
   const stats = [
-    { icon: Award, value: "12+", label: "Industry Awards" },
-    { icon: Users, value: "45+", label: "Luxury Clients" },
-    { icon: GlassWater, value: "150+", label: "Signature Menus" },
-    { icon: Clock, value: "15 Yrs", label: "Global Experience" },
+    { icon: Award, value: get("stat_1_value"), label: get("stat_1_label") },
+    { icon: Users, value: get("stat_2_value"), label: get("stat_2_label") },
+    { icon: GlassWater, value: get("stat_3_value"), label: get("stat_3_label") },
+    { icon: Clock, value: get("stat_4_value"), label: get("stat_4_label") },
   ];
 
   return (

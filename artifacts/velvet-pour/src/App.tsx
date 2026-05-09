@@ -12,6 +12,7 @@ import AdminBlog from "@/pages/admin/blog";
 import AdminBlogEditor from "@/pages/admin/blog-editor";
 import AdminServices from "@/pages/admin/services";
 import AdminPortfolio from "@/pages/admin/portfolio";
+import AdminSiteSettings from "@/pages/admin/site-settings";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/admin/blog/editor" component={AdminBlogEditor} />
       <Route path="/admin/services" component={AdminServices} />
       <Route path="/admin/portfolio" component={AdminPortfolio} />
+      <Route path="/admin/site-settings" component={AdminSiteSettings} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -46,4 +48,3 @@ function App() {
 }
 
 export default App;
-

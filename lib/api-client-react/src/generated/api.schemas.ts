@@ -195,3 +195,21 @@ export interface UpdateAppointmentInput {
   /** @nullable */
   preferredTime?: string | null;
 }
+
+/**
+ * Key-value map of all site settings
+ */
+export interface SiteSettingsMap {
+  [key: string]: string;
+}
+
+export interface UploadUrlRequest {
+  name: string;
+  size: number;
+  contentType: string;
+}
+
+export interface UploadUrlResponse {
+  uploadURL: string;
+  objectPath: string;
+}

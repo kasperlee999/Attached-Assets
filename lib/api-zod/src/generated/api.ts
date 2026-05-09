@@ -361,3 +361,42 @@ export const DeleteAppointmentParams = zod.object({
 export const DeleteAppointmentResponse = zod.object({
   success: zod.boolean(),
 });
+
+/**
+ * @summary Get all site settings
+ */
+export const GetSiteSettingsResponse = zod
+  .record(zod.string(), zod.string())
+  .describe("Key-value map of all site settings");
+
+/**
+ * @summary Update site settings (admin only)
+ */
+export const UpdateSiteSettingsBody = zod
+  .record(zod.string(), zod.string())
+  .describe("Key-value map of all site settings");
+
+export const UpdateSiteSettingsResponse = zod
+  .record(zod.string(), zod.string())
+  .describe("Key-value map of all site settings");
+
+/**
+ * @summary Request a presigned URL for file upload
+ */
+export const RequestUploadUrlBody = zod.object({
+  name: zod.string(),
+  size: zod.number(),
+  contentType: zod.string(),
+});
+
+export const RequestUploadUrlResponse = zod.object({
+  uploadURL: zod.string(),
+  objectPath: zod.string(),
+});
+
+/**
+ * @summary Serve an uploaded object
+ */
+export const GetStorageObjectParams = zod.object({
+  objectPath: zod.coerce.string(),
+});
